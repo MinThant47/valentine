@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: white;
+    font-family: 'Segoe UI', sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Heading */
+h1 {
+    font-size: 3rem;
+    color: #ff2e88;
+}
+
+/* Image */
+.image-container {
+    width: 480px;
+    height: 320px;
+    margin-top: 30px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Buttons */
+.button-area {
+    margin-top: 40px;
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+}
+
+.button-wrapper {
+    width: 150px;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* YES */
+#yesBtn {
+    background: linear-gradient(45deg, #ff2e88, #ff0066);
+    color: white;
+    box-shadow: 0 10px 25px rgba(255,0,102,0.4);
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+/* NO */
+#noBtn {
+    background: #333;
+    color: white;
+    position: relative;
+}
+
+/* Smooth movement */
+@keyframes moveNo {
+    from {
+        left: var(--startX);
+        top: var(--startY);
+    }
+    to {
+        left: var(--endX);
+        top: var(--endY);
+    }
+}
+
+.moving {
+    animation: moveNo 0.3s ease forwards;
+}
+
+/* ===== SAD MODE DIALOG (Dynamic Version) ===== */
+
+.dialog {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(0px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.6s ease;
+}
+
+.dialog.active {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.dialog-box {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    width: 340px;
+
+    transform: translateY(40px) scale(0.8);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+
+.dialog.active .dialog-box {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating effect */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.dialog-box button {
+    margin-top: 20px;
+    padding: 14px 40px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg,#ff2e88,#ff0066);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dialog-box button:hover {
+    transform: scale(1.1);
+}
+
+/* Pulse */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.pulsing {
+    animation: pulse 1.2s infinite;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? 💖</h1>
+
+<div class="image-container">
+    <img src="cute.jpg">
+</div>
+
+<div class="button-area">
+    <div class="button-wrapper">
+        <button id="yesBtn">Yes 💕</button>
+    </div>
+    <div class="button-wrapper">
+        <button id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<script>
+let runCount = 0;
+let sadTriggered = false;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseenter", () => {
+
+    if (sadTriggered) return;
+
+    runCount++;
+
+    if (runCount === 10) {
+        sadTriggered = true;
+        activateSadMode();
+        return;
+    }
+
+    const rect = noBtn.getBoundingClientRect();
+    const startX = rect.left;
+    const startY = rect.top;
+
+    const endX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const endY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "fixed";
+
+    noBtn.style.setProperty("--startX", startX + "px");
+    noBtn.style.setProperty("--startY", startY + "px");
+    noBtn.style.setProperty("--endX", endX + "px");
+    noBtn.style.setProperty("--endY", endY + "px");
+
+    noBtn.classList.remove("moving");
+    void noBtn.offsetWidth;
+    noBtn.classList.add("moving");
+});
+
+function activateSadMode() {
+
+    document.body.innerHTML = `
+        <h1 style="color:#777;">Oh... you don't love me... 💔</h1>
+        <div class="image-container">
+            <img src="sad.avif">
+        </div>
+
+        <div class="dialog" id="dialog">
+            <div class="dialog-box">
+                <p style="font-size:1.2rem;">
+                    Hey you want to choose again? 💭
+                </p>
+                <button id="dialogYes">Yesss 💕</button>
+            </div>
+        </div>
+    `;
+
+    const dialog = document.getElementById("dialog");
+    const dialogYes = document.getElementById("dialogYes");
+
+    setTimeout(() => {
+        dialog.classList.add("active");
+    }, 8000);
+
+    dialogYes.addEventListener("click", showCelebration);
+}
+
+yesBtn.addEventListener("click", showCelebration);
+
+function showCelebration() {
+    document.body.innerHTML = `
+        <h1>She Said YES 💖✨</h1>
+        <div class="image-container">
+            <img src="celebrate.jpg">
+        </div>
+        <p style="margin-top:25px; font-size:1.5rem;">
+            That's my littleeee babyyy girl xPP
+        </p>
+    `;
+    createConfetti();
+}
+
+function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            ["#ff2e88","#ff69b4","#ff0000","#ffd700"]
+            [Math.floor(Math.random()*4)];
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+    }
+}
+</script>
+
+</body>
+</html>
